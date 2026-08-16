@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bogga Jacaylka & Ubaxa</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #4a0e4e, #7b1fa2, #380036);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ubaxyada iyo Love-ka ku xardhan background-ka */
+        .decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .flower, .heart {
+            position: absolute;
+            opacity: 0.2;
+            animation: float 12s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(20deg); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            background: rgba(45, 10, 45, 0.6);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 105, 180, 0.4);
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 650px;
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            color: #ff80bf;
+            margin-bottom: 20px;
+            font-size: 2.3rem;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            color: #fce4ec;
+        }
+
+        .flower-emoji {
+            font-size: 1.8rem;
+            margin: 0 5px;
+            vertical-align: middle;
+        }
+
+        button {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.4);
+        }
+
+        button:hover {
+            background: #c2185b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(216, 27, 96, 0.7);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .page-img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #ff80bf;
+        }
+
+        .nav-buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav-btn {
+            background: #8e24aa;
+        }
+
+        .nav-btn:hover {
+            background: #7b1fa2;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ubaxyo iyo quluub ku xardhan xarunta background-ka -->
+    <div class="decoration">
+        <span class="heart" style="top: 8%; left: 12%; font-size: 26px; color: #ff4081;">💖</span>
+        <span class="flower" style="top: 18%; right: 15%; font-size: 30px; color: #ff80bf;">🌸</span>
+        <span class="heart" style="bottom: 12%; left: 18%; font-size: 28px; color: #ff5252;">❤️</span>
+        <span class="flower" style="bottom: 22%; right: 12%; font-size: 26px; color: #ff4081;">🌺</span>
+        <span class="heart" style="top: 45%; left: 4%; font-size: 22px; color: #ff80bf;">💕</span>
+        <span class="flower" style="top: 55%; right: 6%; font-size: 24px; color: #ff5252;">🌹</span>
+    </div>
+
+    <div class="container">
+        
+        <!-- BOGGA 1AAD: Qoraal qurux badan, ubaxyo, love, iyo badhan -->
+        <div id="page-1" class="page active">
+            <h1>Ku Soo Dhawoow Adduunyada Jacaylka <span class="flower-emoji">🌹💖🌺</span></h1>
+            <p>Halkan waxaa ku sugaya dareen diirran, xasuuso qurux badan, iyo ubaxyo dhiig-cas ah oo kuugu talagalay qofkaaga qaaliga ah. Aynu bilowno safarkan jacaylka ah! ✨</p>
+            <div style="margin-top: 30px;">
+                <button onclick="changePage(2)">Gudub Bogga Xiga ➔</button>
+            </div>
+        </div>
+
+        <!-- BOGGA 2AAD: Sawir iyo Qoraal -->
+        <div id="page-2" class="page">
+            <h1>Ubaxa Koowaad ee Nolosha <span class="flower-emoji">🌸</span></h1>
+            <img src="kaf.jpg" alt="Ubax 1" class="page-img">
+            <p>Sida ubaxan u soo jiito indhaha, ayay adiguna qalbigayga u soo jiidatay dhoola-cadeyntaadu. Waa bilowga xasuus qaali ah oo aan la ilaawi karin.</p>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="changePage(1)">⬅️ Dib u Noqo</button>
+                <button onclick="changePage(3)">Bogga Xiga ➔</button>
+            </div>
+        </div>
+
+        <!-- BOGGA 3AAD: Sawir iyo Qoraal -->
+        <div id="page-3" class="page">
+            <h1>Jacaylka & Daacadnimada <span class="flower-emoji">💖</span></h1>
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600" alt="Ubax 2" class="page-img">
+            <p>Qalbigaygu wuxuu kuu hayaa qiime aan la soo koobi karin. Adiga ayaa ah iftiinka nolosheyda iyo sababta farxaddeyda maalin kasta.</p>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="changePage(2)">⬅️ Dib u Noqo</button>
+                <button onclick="changePage(4)">Bogga Xiga ➔</button>
+            </div>
+        </div>
+
+        <!-- BOGGA 4AAD: Sawir iyo Qoraal -->
+        <div id="page-4" class="page">
+            <h1>Xasuus Aan Dhammaad Lahayn <span class="flower-emoji">🌺</span></h1>
+            <img src="barashi.jpg" alt="Ubax 3" class="page-img">
+            <p>ma ilaawi kari 15 octobar 2025 maalin arbaca ah sacada ay ku beegnayd 11:53 biloega safarkanaga iyo waliba bilowha wadashekaysigayaga</p>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="changePage(3)">⬅️ Dib u Noqo</button>
+                <button onclick="changePage(5)">Bogga Xiga ➔</button>
+            </div>
+        </div>
+
+        <!-- BOGGA 5AAD: Sawir iyo Qoraal -->
+        <div id="page-5" class="page">
+            <h1>Ubaxa Xusuusta Qaaliga ah <span class="flower-emoji">🌹</span></h1>
+            <img src="gacan.jpeg" alt="Ubax 4" class="page-img">
+            <p>Haddiyadahan ubaxa ah iyo qoraalkan waa astaan muujineysa sidaan kuu qadariyo. Noloshu adiga ayay kugula macaan tahay.</p>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="changePage(4)">⬅️ Dib u Noqo</button>
+                <button onclick="changePage(6)">Bogga Dambe ➔</button>
+            </div>
+        </div>
+
+        <!-- BOGGA 6AAD (OGU DANBEEYA): Qoraal keliya (Text-only) -->
+        <div id="page-6" class="page">
+            <h1>Gabagabada Safarka Jacaylka <span class="flower-emoji">✨💖</span></h1>
+            <p>kiin waxaa tahay qof qurux,qiima,diin,akhlaaq ilaahi ku manaystay.dumarka kale waxa ay haysan oo qali ah ayaa haysta waana diinta iyo aasturnanta.nin walbo waxa uu ku riyodaa in uu hela dhiirigalisa taqana noolasha wax ay tahay. anigana anaa nasiib leh oo adiga ku hantay. i love you waxaaa rajaynya mida dhabtayda ku seexan doonta in aad noqotid i.n🫶❤️👑! ❤️</p>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="changePage(5)">⬅️ Bogga Hore</button>
+                <div></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function changePage(pageNum) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(`page-${pageNum}`).classList.add('active');
+        }
+    </script>
+</body>
+</html>
